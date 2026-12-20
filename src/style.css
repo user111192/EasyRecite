@@ -1164,12 +1164,48 @@ textarea {
 .ai-review-content {
   margin-top: 16px;
   padding: 17px 18px;
-  white-space: pre-wrap;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
   line-height: 1.9;
   color: #58667f;
   background: linear-gradient(135deg, #f5f6ff, #fafaff);
   border: 1px solid #e6e9fa;
   border-radius: 9px;
+}
+.ai-review-content :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1.08em;
+  color: #354269;
+  margin: 1em 0 0.35em;
+}
+.ai-review-content :is(p, ul, ol, blockquote, pre, table) {
+  margin: 0.6em 0;
+}
+.ai-review-content :is(ul, ol) {
+  padding-left: 1.6em;
+}
+.ai-review-content blockquote {
+  border-left: 3px solid #bcc5ef;
+  padding-left: 1em;
+}
+.ai-review-content pre {
+  white-space: pre-wrap;
+}
+.ai-review-content code {
+  background: #e9edfc;
+  padding: 0.1em 0.25em;
+}
+.ai-review-content table {
+  border-collapse: collapse;
+}
+.ai-review-content :is(th, td) {
+  border: 1px solid #d8def2;
+  padding: 0.3em 0.6em;
+}
+.ai-review-content > :first-child {
+  margin-top: 0;
+}
+.ai-review-content > :last-child {
+  margin-bottom: 0;
 }
 .ai-error {
   color: #ad5f58;

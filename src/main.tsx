@@ -1,3 +1,5 @@
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -62,6 +64,21 @@ const defaults: Passage[] = [
     text: "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood\nAnd looked down one as far as I could\nTo where it bent in the undergrowth;",
   },
 ];
+const ReviewMarkdown = React.memo(function ReviewMarkdown({ text }: { text: string }) {
+  const html = marked.parse(text, { async: false, breaks: true });
+  const clean = DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      "p", "br", "strong", "em", "del", "blockquote", "pre", "code", "hr",
+      "ul", "ol", "li", "h1", "h2", "h3", "h4", "h5", "h6",
+      "table", "thead", "tbody", "tr", "th", "td", "a",
+    ],
+    ALLOWED_ATTR: ["href", "title", "start"],
+  });
+  return (
+    <div className="ai-review-content" dangerouslySetInnerHTML={{ __html: clean }} />
+  );
+});
+
 function App() {
   const [passages, setPassages] = useState<Passage[]>(() => {
     try {
@@ -817,7 +834,7 @@ function App() {
                           </p>
                         )}
                         {aiReview && (
-                          <div className="ai-review-content">{aiReview}</div>
+                          <ReviewMarkdown text={aiReview} />
                         )}
                       </div>
                     )}
